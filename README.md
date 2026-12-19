@@ -12,10 +12,10 @@ GridWatch GH is a full-stack community web application built for tracking live p
 ---
 
 ## DEPLOYMENT AND REPOSITORY LINKS
-- **Frontend Live App (GitHub Pages):** https://your-username.github.io/your-frontend-repo/
-- **Backend Live API (Render):** https://your-backend-service.onrender.com
-- **Frontend GitHub Repository:** https://github.com/your-username/your-frontend-repo
-- **Backend GitHub Repository:** https://github.com/your-username/your-backend-repo
+- **Frontend Live App (GitHub Pages):** https://stefanaq.github.io/GRIDWATCH-GH---Frontend/
+- **Backend Live API (Render):** https://gridwatch-gh-backend-u95h.onrender.com/
+- **Frontend GitHub Repository:** https://github.com/stefanaq/GRIDWATCH-GH---Frontend
+- **Backend GitHub Repository:** https://github.com/stefanaq/GRIDWATCH-GH---Backend
 
 > **Note:** Render's free tier puts inactive backend services to sleep after 15 minutes. The very first login or report request may take 30 to 50 seconds to wake the server up.
 
@@ -89,7 +89,7 @@ Only Gemini
 - **Formatting this README file:** helped me to format the markdown in this file to make it look good. The plaintext one was very hard on the eyes.
 
 **What I Modified and Verified Myself:**
-- Set up the Render PostgreSQL database, connected pgAdmin, and created/managed all 5 relational tables.
+- Set up the Render PostgreSQL database, connected pgAdmin, and created and managed all 5 relational tables.
 - Configured environment variables (`.env` and `.gitignore`), separated the frontend and backend into their own repositories, and handled deployment setup.
 - Enforced Accra as the only city on account creation and profile pages.
 - Selected and customized theGridWatchLogo.svg branding and favicon across the site.(i used https://logoipsum.com/ to make it)
