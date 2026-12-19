@@ -91,7 +91,8 @@ app.post("/api/auth/register", async (req, res) => {
         name.trim(),
         cleanEmail,
         passwordHash,
-        (city || "Accra").trim(),
+        // (city || "Accra").trim(), - this line is incase i add other cities than accra
+        "Accra",
         neighborhood.trim(),
         backup_setup || "None"
       ]
