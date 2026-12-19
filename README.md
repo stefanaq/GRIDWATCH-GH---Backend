@@ -13,7 +13,8 @@ GridWatch GH is a full-stack community web application built for tracking live p
 
 ## DEPLOYMENT AND REPOSITORY LINKS
 - **Frontend Live App (GitHub Pages):** https://stefanaq.github.io/GRIDWATCH-GH---Frontend/
-- **Backend Live API (Render):** https://gridwatch-gh-backend-u95h.onrender.com/
+- **Backend Live API (Render):** https://gridwatch-gh-backend-u95h.onrender.com/ 
+> **Note:** Add /api/health to check status
 - **Frontend GitHub Repository:** https://github.com/stefanaq/GRIDWATCH-GH---Frontend
 - **Backend GitHub Repository:** https://github.com/stefanaq/GRIDWATCH-GH---Backend
 
