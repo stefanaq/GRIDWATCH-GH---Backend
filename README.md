@@ -61,10 +61,60 @@ DATABASE_URL=your_postgresql_external_connection_url
 JWT_PASS=your_jwt_secret_string
 PORT=3089
 ```
-4. Create the 5 required tables in PostgreSQL (`users`, `reports`, `report_confirmations`, `tips`, `user_bookmarks`) using pgAdmin's Query Tool.
-5. insert starter safety tips into the `tips` table if starting from an empty database.
+4. Create the 5 required tables in PostgreSQL (`users`, `reports`, `report_confirmations`, `tips`, `user_bookmarks`) using pgAdmin's Query Tool:
+```sql
+CREATE TABLE users (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL,
+  city VARCHAR(100) NOT NULL DEFAULT 'Accra',
+  neighborhood VARCHAR(100) NOT NULL,
+  backup_setup VARCHAR(100) DEFAULT 'None',
+  role VARCHAR(20) NOT NULL DEFAULT 'user',
+  created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE reports (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  neighborhood VARCHAR(100) NOT NULL,
+  status VARCHAR(50) NOT NULL,
+  estimated_duration VARCHAR(100) DEFAULT 'Unknown',
+  notes TEXT DEFAULT '',
+  is_verified BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE report_confirmations (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  report_id INTEGER NOT NULL REFERENCES reports(id) ON DELETE CASCADE,
+  PRIMARY KEY (user_id, report_id)
+);
+
+CREATE TABLE tips (
+  id SERIAL PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  category VARCHAR(100) NOT NULL,
+  content TEXT NOT NULL,
+  is_official BOOLEAN NOT NULL DEFAULT TRUE,
+  created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE user_bookmarks (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  tip_id INTEGER NOT NULL REFERENCES tips(id) ON DELETE CASCADE,
+  PRIMARY KEY (user_id, tip_id)
+);
+```
+5. Insert starter safety tips into the `tips` table if starting from an empty database.
 6. Start the backend server by running: `node index.js`
 7. Verify the API is online by visiting http://localhost:3089/api/health in your browser.
+8. To set an existing user account as an admin in PostgreSQL, run the following command in pgAdmin's Query Tool (replace the email with the registered account's email):
+```sql
+UPDATE users SET role = 'admin' WHERE email = 'your-email@example.com';
+```
 
 ### Frontend Setup
 1. Clone the frontend repository and open the `Front-end` folder in VS Code.
